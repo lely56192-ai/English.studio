@@ -223,37 +223,20 @@
     <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 transform -translate-x-full md:translate-x-0 md:static transition-all duration-300 w-68 md:w-64 bg-[#FFFDF9] border-r border-[#E8DFD5] flex flex-col justify-between flex-shrink-0 shadow-2xl md:shadow-none">
         <div class="flex flex-col flex-1 overflow-y-auto no-scrollbar">
          const sidebar = document.getElementById('sidebar');
-const toggleSidebar = document.getElementById('toggleSidebar');
-const sidebarHeader = document.getElementById('sidebarHeader');
-const sidebarIcon = document.getElementById('sidebarIcon');
-let isCollapsed = false;
-
-if (toggleSidebar && sidebar && sidebarHeader) {
-    toggleSidebar.addEventListener('click', () => {
-        isCollapsed = !isCollapsed;
-
-        sidebar.classList.toggle('w-64', !isCollapsed);
-        sidebar.classList.toggle('md:w-64', !isCollapsed);
-        sidebar.classList.toggle('w-20', isCollapsed);
-        sidebar.classList.toggle('md:w-20', isCollapsed);
-
-        sidebarHeader.classList.toggle('flex-col', isCollapsed);
-        sidebarHeader.classList.toggle('gap-2', isCollapsed);
-        sidebarHeader.classList.toggle('justify-between', !isCollapsed);
-        sidebarHeader.classList.toggle('justify-center', isCollapsed);
-
-        document.querySelectorAll('.logo-text, .nav-text').forEach(el => {
-            el.classList.toggle('hidden', isCollapsed);
-        });
-
-        if (sidebarIcon) {
-            sidebarIcon.style.transform = isCollapsed ? 'rotate(180deg)' : 'rotate(0deg)';
-        }
-    });
-}
-                </button>
-            </div>
-
+<div id="sidebarHeader" class="p-4 flex items-center justify-between gap-2 border-b border-[#F0E8DF] transition-all">
+    <div id="sidebarBrandBox" class="flex items-center gap-3 overflow-hidden min-w-0">
+        <div id="sidebarLogoIcon" class="bg-[#8C6D53] text-[#FFFEF9] p-2.5 rounded-2xl shadow-md shadow-[#8C6D53]/20 flex-shrink-0 transition-all">
+            <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+        </div>
+        <div class="overflow-hidden logo-text transition-all duration-200 min-w-0">
+            <h1 class="font-bold text-[#4A3F35] text-base leading-tight whitespace-nowrap truncate" style="font-family: 'Fredoka', sans-serif;">English.studio</h1>
+            <p class="text-[11px] text-[#8C7F73] whitespace-nowrap truncate">English Master • Hành trình Lizzert</p>
+        </div>
+    </div>
+    <button id="toggleSidebar" type="button" class="hidden md:flex items-center justify-center w-7 h-7 rounded-lg bg-[#FAF7F2] border border-[#E6DCD2] text-[#4A3F35] hover:bg-[#F0E8DF] flex-shrink-0 transition" aria-label="Thu gọn hoặc mở rộng sidebar">
+        <i data-lucide="chevron-left" id="sidebarIcon" class="w-4 h-4 transition-transform duration-200"></i>
+    </button>
+</div>
             <!-- Navigation Links -->
             <nav class="p-3 md:p-4 space-y-1.5">
                 <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-item active-nav w-full flex items-center gap-3 px-4 py-3 text-[#6E5E4F] rounded-2xl font-medium transition hover:bg-[#EFE6DD]/70 hover:text-[#4A3F35]">
