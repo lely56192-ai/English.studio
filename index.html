@@ -222,48 +222,27 @@
     <!-- SIDEBAR / NAVIGATION -->
     <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 transform -translate-x-full md:translate-x-0 md:static transition-colors duration-300 w-68 md:w-64 bg-[#FFFDF9] border-r border-[#E8DFD5] flex flex-col justify-between flex-shrink-0 shadow-2xl md:shadow-none">
         <div class="flex flex-col flex-1 overflow-y-auto no-scrollbar">
-  <style>
-  /* 1. Tắt màn hình chờ gây lag để vào thẳng trang học */
-  #intro-screen, .intro-overlay, [id*="intro"] {
-    display: none !important;
-  }
-
-  /* 2. Giảm giật lag toàn trang bằng cách tắt hiệu ứng nặng */
-  * {
-    backdrop-filter: none !important;
-    transition-duration: 0.1s !important;
-  }
-
-  /* 3. Bảng màu Xanh Pastel siêu nhẹ (không dùng bộ chọn nặng) */
-  body {
-    background-color: #F8FAFC !important;
-    color: #1E293B !important;
-  }
-  #sidebar {
-    background-color: #FFFFFF !important;
-    border-right: 1px solid #E2E8F0 !important;
-  }
+ <style>
+  * { backdrop-filter: none !important; }
+  body { background-color: #F8FAFC !important; color: #1E293B !important; }
+  #sidebar { background-color: #FFFFFF !important; border-right: 1px solid #E2E8F0 !important; }
   .w-20 #sidebarBrandBox { display: none !important; }
   .w-20 #sidebarHeader { justify-content: center !important; }
 
-  #sidebar nav button {
-    color: #334155 !important;
-    font-weight: 500;
-  }
-  #sidebar nav button svg {
-    stroke-width: 2px;
-    color: #64748B !important;
-  }
-  #sidebar nav button:hover {
-    background-color: #EFF6FF !important;
-    color: #2563EB !important;
-  }
+  #sidebar nav button { color: #334155 !important; font-weight: 500; }
+  #sidebar nav button svg { stroke-width: 2px; color: #64748B !important; }
+  #sidebar nav button:hover { background-color: #EFF6FF !important; color: #2563EB !important; }
+
   #sidebarLogoIcon,
   #sidebar nav button.active-nav {
     background-color: #7AA2E3 !important;
     color: #FFFFFF !important;
   }
-  #sidebar nav button.active-nav svg {
+  #sidebar nav button.active-nav svg { color: #FFFFFF !important; }
+
+  /* Đổi màu banner nâu sang Xanh Pastel siêu nhẹ (không gây lag) */
+  .bg-\[\#8C6D53\], .bg-\[\#7A5E47\], .bg-\[\#6B533E\], .from-\[\#8C6D53\] {
+    background: #7AA2E3 !important;
     color: #FFFFFF !important;
   }
 </style>
