@@ -222,7 +222,19 @@
     <!-- SIDEBAR / NAVIGATION -->
     <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 transform -translate-x-full md:translate-x-0 md:static transition-colors duration-300 w-68 md:w-64 bg-[#FFFDF9] border-r border-[#E8DFD5] flex flex-col justify-between flex-shrink-0 shadow-2xl md:shadow-none">
         <div class="flex flex-col flex-1 overflow-y-auto no-scrollbar">
-     <style>
+  <style>
+  /* 1. Tắt màn hình chờ gây lag để vào thẳng trang học */
+  #intro-screen, .intro-overlay, [id*="intro"] {
+    display: none !important;
+  }
+
+  /* 2. Giảm giật lag toàn trang bằng cách tắt hiệu ứng nặng */
+  * {
+    backdrop-filter: none !important;
+    transition-duration: 0.1s !important;
+  }
+
+  /* 3. Bảng màu Xanh Pastel siêu nhẹ (không dùng bộ chọn nặng) */
   body {
     background-color: #F8FAFC !important;
     color: #1E293B !important;
@@ -231,68 +243,30 @@
     background-color: #FFFFFF !important;
     border-right: 1px solid #E2E8F0 !important;
   }
-  .w-20 #sidebarBrandBox {
-    display: none !important;
-  }
-  .w-20 #sidebarHeader {
-    justify-content: center !important;
-  }
+  .w-20 #sidebarBrandBox { display: none !important; }
+  .w-20 #sidebarHeader { justify-content: center !important; }
+
   #sidebar nav button {
     color: #334155 !important;
     font-weight: 500;
   }
   #sidebar nav button svg {
-    stroke-width: 2.2px;
-    opacity: 1 !important;
+    stroke-width: 2px;
     color: #64748B !important;
   }
   #sidebar nav button:hover {
     background-color: #EFF6FF !important;
     color: #2563EB !important;
   }
-  #sidebar nav button:hover svg {
-    color: #2563EB !important;
-  }
   #sidebarLogoIcon,
   #sidebar nav button.active-nav {
-    background: linear-gradient(135deg, #7AA2E3 0%, #97B7EC 100%) !important;
+    background-color: #7AA2E3 !important;
     color: #FFFFFF !important;
-    box-shadow: 0 4px 12px rgba(122, 162, 227, 0.3) !important;
   }
   #sidebar nav button.active-nav svg {
     color: #FFFFFF !important;
   }
-  .bg-\[\#8C6D53\], .bg-\[\#7A5E47\] {
-    background: linear-gradient(135deg, #7AA2E3 0%, #A3C4F3 100%) !important;
-    color: #FFFFFF !important;
-  }
-  .text-\[\#4A3F35\] {
-    color: #1E293B !important;
-  }
-  .text-\[\#8C7F73\] {
-    color: #64748B !important;
-  }
-/* Đổi màu banner lớn & nút trên cùng sang Xanh Pastel đồng bộ */
-  main [class*="bg-[#"],
-  header [class*="bg-[#"] {
-    background: linear-gradient(135deg, #7AA2E3 0%, #97B7EC 100%) !important;
-    color: #FFFFFF !important;
-  }
-  /* Giữ màu trắng cho nút "Học từ vựng ngay" bên trong banner */
-  main [class*="bg-[#"] button:first-of-type {
-    background: #FFFFFF !important;
-    color: #3B82F6 !important;
-  }
-  /* Làm trong suốt nút phụ "Viết nhật ký hôm nay" & thẻ Lizzert Buddy */
-  main [class*="bg-[#"] button:nth-of-type(2),
-  main [class*="bg-[#"] div[class*="bg-"] {
-    background: rgba(255, 255, 255, 0.2) !important;
-    color: #FFFFFF !important;
-  }
-<div id="sidebarHeader" class="p-4 flex items-center justify-between gap-2 border-b border-[#F0E8DF] transition-colors">
-   <div id="sidebarBrandBox" class="logo-text flex items-center gap-3 overflow-hidden min-w-0">
-        <div id="sidebarLogoIcon" class="bg-[#8C6D53] text-[#FFFEF9] p-2.5 rounded-2xl shadow-md shadow-[#8C6D53]/20 flex-shrink-0 transition-all">
-            <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+</style>
         </div>
         <div class="overflow-hidden logo-text transition-all duration-200 min-w-0">
             <h1 class="font-bold text-[#4A3F35] text-base leading-tight whitespace-nowrap truncate" style="font-family: 'Fredoka', sans-serif;">English.studio</h1>
